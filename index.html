@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eshita Gupta | Personal Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #34212b;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e9abc6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='0.35'%3E%3Cpath d='M58 55 C36 34 23 40 22 58 C21 76 38 78 58 62'/%3E%3Cpath d='M62 55 C84 34 97 40 98 58 C99 76 82 78 62 62'/%3E%3Ccircle cx='60' cy='59' r='5' fill='%23f3bfd5' stroke='none'/%3E%3Cpath d='M55 67 L45 79'/%3E%3Cpath d='M65 67 L75 79'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at top left, rgba(255, 219, 233, 0.8), transparent 34%),
+        linear-gradient(135deg, #fff8fb 0%, #fde8f1 48%, #fffafd 100%);
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 82vh;
+      display: grid;
+      place-items: center;
+      padding: 56px 20px 86px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23d78bad' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='0.28'%3E%3Cpath d='M72 70 C45 44 28 51 27 73 C26 94 48 96 72 78'/%3E%3Cpath d='M78 70 C105 44 122 51 123 73 C124 94 102 96 78 78'/%3E%3Ccircle cx='75' cy='74' r='6' fill='%23efbdd3' stroke='none'/%3E%3Cpath d='M70 84 L58 100'/%3E%3Cpath d='M80 84 L92 100'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(145deg, #f9cfe0 0%, #fde4ef 48%, #fff8fb 100%);
+      color: #4d2538;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.38);
+      filter: blur(2px);
+    }
+
+    header::before {
+      width: 260px;
+      height: 260px;
+      top: 10%;
+      left: 8%;
+    }
+
+    header::after {
+      width: 360px;
+      height: 360px;
+      right: -90px;
+      bottom: -80px;
+    }
+
+    .hero {
+      max-width: 850px;
+      position: relative;
+      z-index: 1;
+      padding: 18px 28px;
+    }
+
+    .profile-frame {
+      width: 172px;
+      height: 172px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffffff, #f8d7e5);
+      border: 5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 18px 45px rgba(128, 38, 82, 0.25);
+      color: #9a5370;
+      font-size: 4rem;
+      font-weight: 800;
+    }
+
+    .hero p:first-child {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      color: #9a5370;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 8vw, 5.6rem);
+      line-height: 1;
+      margin-bottom: 22px;
+      color: #4d2538;
+    }
+
+    .hero .tagline {
+      font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    nav a {
+      color: #7d4660;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(166, 47, 106, 0.22);
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      box-shadow: 0 10px 22px rgba(128, 38, 82, 0.1);
+    }
+
+    nav a:hover {
+      background: #7d4660;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .intro-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      width: min(1000px, calc(100% - 32px));
+      margin: -44px auto 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro-strip span {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #edc4d5;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      color: #8d4b68;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(128, 38, 82, 0.12);
+    }
+
+    main {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 70px 0 56px;
+    }
+
+    section {
+      padding: 54px 0;
+      border-bottom: 1px solid #f0c9da;
+    }
+
+    section:last-child {
+      border-bottom: 0;
+    }
+
+    .section-title {
+      color: #9a5370;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      color: #4d2538;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .hobby-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #efcbd9;
+      border-radius: 8px;
+      padding: 22px;
+      min-height: 150px;
+      box-shadow: 0 12px 30px rgba(128, 38, 82, 0.09);
+    }
+
+    .card p + p {
+      margin-top: 14px;
+    }
+
+    .card h3 {
+      color: #8d4b68;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .highlight {
+      background: #fde7f0;
+      border-left: 5px solid #d89ab5;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 18px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      list-style: none;
+    }
+
+    .skills li {
+      background: #8d4b68;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .contact a,
+    .contact-card {
+      color: #8d4b68;
+      background: white;
+      border: 1px solid #edc4d5;
+      border-radius: 8px;
+      padding: 18px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(128, 38, 82, 0.09);
+    }
+
+    .contact-card span,
+    .contact a span {
+      display: block;
+      color: #70405b;
+      font-size: 0.95rem;
+      font-weight: 400;
+      margin-top: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      color: #70405b;
+      background: #fde7f0;
+    }
+
+    @media (max-width: 760px) {
+      header {
+        min-height: 88vh;
+      }
+
+      .hero {
+        padding: 16px 0;
+      }
+
+      .intro-strip {
+        grid-template-columns: 1fr;
+        margin-top: -30px;
+      }
+
+      .grid,
+      .card-grid,
+      .hobby-grid,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      nav a,
+      .contact a {
+        width: 100%;
+        text-align: center;
+      }
+
+      main {
+        padding: 34px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="profile-frame" aria-label="Eshita Gupta initials">EG</div>
+      <p>Personal Portfolio</p>
+      <h1>Eshita Gupta</h1>
+      <p class="tagline">About myself, my hobbies, my vibe, and things I wanna try.</p>
+      <nav aria-label="Main navigation">
+        <a href="#about">About Myself</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#vibe">My Vibe</a>
+        <a href="#future">Things I Wanna Try</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="intro-strip" aria-label="Portfolio highlights">
+    <span>About Myself</span>
+    <span>Hobbies</span>
+    <span>My Vibe</span>
+    <span>Things I Wanna Try</span>
+    <span>Contact</span>
+  </div>
+
+  <main>
+    <section id="about">
+      <p class="section-title">About Myself</p>
+      <div class="grid">
+        <div>
+          <h2>Hello, I am Eshita.</h2>
+          <p>Hi, I am Eshita. I am a BBA graduate with varied interests, and I have currently started doing my MBA. I have previously worked as a Legal Finance Apprentice with HarperCollins India, a leading publishing house.</p>
+        </div>
+        <div class="highlight">
+          <p><strong>Currently:</strong> starting my MBA journey, exploring new interests, and building a path that brings together learning, creativity, and meaningful experiences.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hobbies">
+      <p class="section-title">Hobbies</p>
+      <h2>Reading, Dancing, and Volunteering</h2>
+      <p>My life has three major facets: my love for reading, dancing, and volunteering at festivals and events.</p>
+      <div class="hobby-grid">
+        <article class="card">
+          <h3>Reading</h3>
+          <p>Books have always been my comfort space. They have helped me understand emotions better and experience countless lives beyond the one I get to live. I have always been drawn to murder mysteries and deep philosophical reads that leave you with stories, reflections, and little life lessons along the way.</p>
+          <p>If you have any great book recommendations, let's connect. We can create our own little book club :)</p>
+        </article>
+        <article class="card">
+          <h3>Dancing</h3>
+          <p>Dance has always been my favourite form of self-expression. It has helped me process my emotions, channel them, and express myself in ways that words often fail to. Whether I am feeling happy, sad, overwhelmed, lonely, or any emotion in between, dancing has always been my way of connecting with myself.</p>
+          <p>So, whenever there is good music playing and you are looking for someone to dance with, you know who to reach out to :)</p>
+        </article>
+        <article class="card">
+          <h3>Volunteering</h3>
+          <p>I have volunteered at various events and NGO initiatives, gaining hands-on experience in event coordination and management. I truly admire how every successful event is a collective effort, shaped by the dedication of the people behind it, while creating opportunities to build meaningful connections, friendships, and shared experiences along the way.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="vibe">
+      <p class="section-title">My Vibe</p>
+      <h2>Cheerful, fun-loving, and ambitious</h2>
+      <p>I am a cheerful, fun-loving yet ambitious and hardworking person. I am a huge empath and love listening to people's life stories and sharing mine.</p>
+      <ul class="skills">
+        <li>Cheerful</li>
+        <li>Fun-loving</li>
+        <li>Ambitious</li>
+        <li>Empathetic</li>
+        <li>Hardworking</li>
+        <li>A good listener</li>
+      </ul>
+    </section>
+
+    <section id="future">
+      <p class="section-title">Things I Wanna Try</p>
+      <h2>My big life list</h2>
+      <p>I am a person who loves to have new experiences, so there are a lot of things I really wanna try. Basically, I want to do all the things possible in the world in a single lifetime lol.</p>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Movement</h3>
+          <p>I want to try surfing, ballet dancing, and all the adventure sports in the world.</p>
+        </article>
+        <article class="card">
+          <h3>Explore</h3>
+          <p>I want to travel around the world and collect memories from as many places as possible.</p>
+        </article>
+        <article class="card">
+          <h3>Create & Learn</h3>
+          <p>I want to learn philosophy, learn crocheting, and someday open an animal farm.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <p class="section-title">Contact Me At</p>
+      <h2>Let's connect</h2>
+      <p>You can reach out to me through my phone number, LinkedIn, or Instagram.</p>
+      <div class="contact">
+        <div class="contact-card">
+          Phone Number
+          <span>9509808669</span>
+        </div>
+        <a href="https://www.linkedin.com/in/eshita-g-470879294" target="_blank" rel="noopener">
+          LinkedIn
+          <span>www.linkedin.com/in/eshita-g-470879294</span>
+        </a>
+        <a href="https://www.instagram.com/__eshita23" target="_blank" rel="noopener">
+          Instagram
+          <span>__eshita23</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by Eshita Gupta | My First Portfolio Website</p>
+  </footer>
+</body>
+</html>
